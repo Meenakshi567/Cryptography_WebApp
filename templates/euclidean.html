@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Extended Euclidean Algorithm</h2>
+
+<form method="post">
+    <input type="number" name="a" placeholder="Enter a" required><br><br>
+    <input type="number" name="b" placeholder="Enter b" required><br><br>
+
+    <button type="submit">Compute</button>
+</form>
+
+<h3>Result:</h3>
+<p>{{ result | safe }}</p>
+
+{% endblock %}

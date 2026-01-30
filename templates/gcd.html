@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>GCD (Euclidean Algorithm)</h2>
+
+<form method="post">
+    <input type="number" name="a" placeholder="Enter first number" required><br><br>
+    <input type="number" name="b" placeholder="Enter second number" required><br><br>
+
+    <button type="submit">Find GCD</button>
+</form>
+
+<h3>Result:</h3>
+<p>{{ result }}</p>
+
+{% endblock %}

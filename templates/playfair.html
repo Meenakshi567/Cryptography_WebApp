@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Playfair Cipher</h2>
+
+<form method="post">
+    <textarea name="text" placeholder="Enter text" required></textarea><br><br>
+
+    <input type="text" name="key" placeholder="Enter key" required><br><br>
+
+    <button type="submit" name="action" value="encrypt">Encrypt</button>
+    <button type="submit" name="action" value="decrypt">Decrypt</button>
+</form>
+
+<h3>Result:</h3>
+<p>{{ result }}</p>
+
+<p><small>Note: I and J are treated as same</small></p>
+
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Miller–Rabin Primality Test</h2>
+
+<form method="post">
+    <input type="number" name="number" placeholder="Enter number" required><br><br>
+    <button type="submit">Check Prime</button>
+</form>
+
+<h3>Result:</h3>
+<p>{{ result }}</p>
+
+{% endblock %}
