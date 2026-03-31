@@ -1,5 +1,5 @@
 from flask import Flask, render_template, request
-from ciphers import shift, affine, vigenere, playfair, miller_rabin,gcd_module, euclidean_module
+from modules import shift, affine, vigenere, playfair, miller_rabin,gcd_module, euclidean_module,aes,des
 
 app = Flask(__name__)
 
@@ -122,6 +122,36 @@ def euclidean_page():
             result = "Please enter valid integers"
 
     return render_template("euclidean.html", result=result)
+# ---------------- AES ----------------
+@app.route("/aes", methods=["GET", "POST"])
+def aes_page():
+    result = ""
+    if request.method == "POST":
+        text = request.form["text"]
+        key = request.form["key"]
+        action = request.form["action"]
+
+        if action == "encrypt":
+            result = aes.encrypt(text, key)
+        else:
+            result = aes.decrypt(text, key)
+
+    return render_template("aes.html", result=result)
+# ---------------- DES ----------------
+@app.route("/des", methods=["GET", "POST"])
+def des_page():
+    result = ""
+    if request.method == "POST":
+        text = request.form["text"]
+        key = request.form["key"]
+        action = request.form["action"]
+
+        if action == "encrypt":
+            result = des.encrypt(text, key)
+        else:
+            result = des.decrypt(text, key)
+
+    return render_template("des.html", result=result)
 
 # ---------------- RUN SERVER ----------------
 if __name__ == "__main__":
