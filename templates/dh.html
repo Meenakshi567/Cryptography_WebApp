@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Diffie-Hellman Key Exchange</h2>
+
+<form method="post">
+    <input name="p" placeholder="Prime p"><br><br>
+    <input name="g" placeholder="Generator g"><br><br>
+    <input name="a" placeholder="Private key A"><br><br>
+    <input name="b" placeholder="Private key B"><br><br>
+
+    <button type="submit">Compute</button>
+</form>
+
+<h3>Result:</h3>
+<p>{{ result }}</p>
+
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>RSA Algorithm</h2>
+
+<form method="post">
+    <input name="p" placeholder="Prime p"><br><br>
+    <input name="q" placeholder="Prime q"><br><br>
+    <input name="e" placeholder="Public exponent e"><br><br>
+    <input name="m" placeholder="Message"><br><br>
+
+    <button type="submit">Run</button>
+</form>
+
+<h3>Result:</h3>
+<p>{{ result }}</p>
+
+{% endblock %}

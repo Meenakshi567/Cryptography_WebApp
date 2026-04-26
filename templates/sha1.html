@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>SHA-1 Hash</h2>
+
+<form method="post">
+    <input name="text" placeholder="Enter text"><br><br>
+    <button type="submit">Hash</button>
+</form>
+
+<h3>Result:</h3>
+<p>{{ result }}</p>
+
+{% endblock %}

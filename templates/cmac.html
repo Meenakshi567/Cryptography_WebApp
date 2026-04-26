@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>CMAC (AES)</h2>
+
+<form method="post">
+    <input name="text" placeholder="Message"><br><br>
+    <input name="key" placeholder="Key"><br><br>
+    <button type="submit">Generate CMAC</button>
+</form>
+
+<h3>Result:</h3>
+<p>{{ result }}</p>
+
+{% endblock %}

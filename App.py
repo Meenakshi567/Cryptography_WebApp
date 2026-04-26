@@ -1,6 +1,6 @@
 from flask import Flask, render_template, request
 from modules import shift, affine, vigenere, playfair, miller_rabin,gcd_module, euclidean_module,aes,des
-
+from modules import diffie_hellman, rsa_module, sha1_module, cmac_module
 app = Flask(__name__)
 
 # ---------------- HOME ----------------
@@ -152,7 +152,57 @@ def des_page():
             result = des.decrypt(text, key)
 
     return render_template("des.html", result=result)
+@app.route("/dh", methods=["GET", "POST"])
+def dh_page():
+    result = ""
+    if request.method == "POST":
+        p = int(request.form["p"])
+        g = int(request.form["g"])
+        a = int(request.form["a"])
+        b = int(request.form["b"])
 
+        A = diffie_hellman.generate_keys(p, g, a)
+        B = diffie_hellman.generate_keys(p, g, b)
+
+        key1 = diffie_hellman.compute_shared_key(B, a, p)
+        key2 = diffie_hellman.compute_shared_key(A, b, p)
+
+        result = f"A={A}, B={B}, Shared Key={key1}"
+
+    return render_template("dh.html", result=result)
+@app.route("/rsa", methods=["GET", "POST"])
+def rsa_page():
+    result = ""
+    if request.method == "POST":
+        p = int(request.form["p"])
+        q = int(request.form["q"])
+        e = int(request.form["e"])
+        m = int(request.form["m"])
+
+        public, private = rsa_module.generate_keys(p, q, e)
+        cipher = rsa_module.encrypt(m, public)
+        plain = rsa_module.decrypt(cipher, private)
+
+        result = f"Public={public}, Private={private}, Cipher={cipher}, Decrypted={plain}"
+
+    return render_template("rsa.html", result=result)
+@app.route("/sha1", methods=["GET", "POST"])
+def sha1_page():
+    result = ""
+    if request.method == "POST":
+        text = request.form["text"]
+        result = sha1_module.generate_hash(text)
+
+    return render_template("sha1.html", result=result)
+@app.route("/cmac", methods=["GET", "POST"])
+def cmac_page():
+    result = ""
+    if request.method == "POST":
+        text = request.form["text"]
+        key = request.form["key"]
+        result = cmac_module.generate_cmac(text, key)
+
+    return render_template("cmac.html", result=result)
 # ---------------- RUN SERVER ----------------
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5080, debug=True)
